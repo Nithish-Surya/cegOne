@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../academic_hub/presentation/pages/academic_hub_page.dart';
 import '../../../amenities_print/presentation/pages/amenities_print_page.dart';
+import '../../../announcement/data/announcement_api.dart';
 import '../../../announcement/presentation/pages/announcements_page.dart';
 import '../../../club_events/presentation/pages/club_events_page.dart';
 import '../../../ev_tracker/presentation/pages/ev_tracker_page.dart';
@@ -10,7 +11,9 @@ import '../../../lost_found/presentation/pages/lost_found.dart';
 import '../../../marketplace/presentation/pages/market_place_page.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.announcementApi});
+
+  final AnnouncementApi? announcementApi;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -25,11 +28,11 @@ class _HomePageState extends State<HomePage> {
 void initState() {
   super.initState();
 
-  pages = const [
-    HomeDashboard(),
-    CalendarTab(),
-    SearchTab(),
-    ProfileTab(),
+  pages = [
+    HomeDashboard(announcementApi: widget.announcementApi),
+    const CalendarTab(),
+    const SearchTab(),
+    const ProfileTab(),
   ];
 }
 
@@ -82,7 +85,9 @@ void initState() {
 // HOME DASHBOARD
 
 class HomeDashboard extends StatelessWidget {
-  const HomeDashboard({super.key});
+  const HomeDashboard({super.key, this.announcementApi});
+
+  final AnnouncementApi? announcementApi;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +98,6 @@ class HomeDashboard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // APP HEADER
 
             Row(
@@ -115,7 +119,6 @@ class HomeDashboard extends StatelessWidget {
             ),
 
             const SizedBox(height: 20),
-
           
 
             const SizedBox(height: 30),
@@ -151,7 +154,7 @@ class HomeDashboard extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) =>
-                              const AnnouncementsPage(),
+                              AnnouncementsPage(api: announcementApi),
                         ),
                       );
                     },
